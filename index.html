@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProTodo | Professional Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Todo application">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">Productivity Workspace</p>
+          <h1>ProTodo</h1>
+          <p class="app__subtitle">Plan your day with focus and clarity.</p>
+        </div>
+        <div class="theme-chip" aria-hidden="true">✔ Organized</div>
+      </header>
+
+      <section class="panel create-panel" aria-labelledby="create-heading">
+        <h2 id="create-heading">Create a task</h2>
+        <form id="todo-form" class="todo-form" novalidate>
+          <label class="field">
+            <span>Task</span>
+            <input id="todo-input" type="text" maxlength="120" placeholder="What needs to be done?" required />
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select id="priority-input">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary">Add task</button>
+        </form>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="panel dashboard" aria-label="Task dashboard">
+        <div class="dashboard__toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter is-active" data-filter="all">All</button>
+            <button type="button" class="filter" data-filter="active">Active</button>
+            <button type="button" class="filter" data-filter="completed">Completed</button>
+          </div>
+          <button type="button" id="clear-completed" class="btn btn--ghost">Clear completed</button>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+        <footer class="dashboard__footer">
+          <p id="task-stats">0 tasks left</p>
+        </footer>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-item__toggle-wrap">
+          <input type="checkbox" class="todo-item__toggle" />
+          <span class="todo-item__checkmark" aria-hidden="true"></span>
+        </label>
+        <div class="todo-item__content">
+          <p class="todo-item__title"></p>
+          <span class="todo-item__meta"></span>
+        </div>
+        <button type="button" class="todo-item__delete" aria-label="Delete task">Delete</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
